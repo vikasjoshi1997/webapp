@@ -87,7 +87,8 @@ COLOR_LOG = "COLOR_LOG" in os.environ
 PROMO_CODE = "SIMPLEISBETTER"
 
 # Server url
-URL = os.environ["URL"]
+URL = os.environ.get("URL", "http://localhost:7777")
+print(f"[INFO] URL set to: {URL}")
 print(">>> URL:", URL)
 
 # Calculate RP_ID for WebAuthn
@@ -101,9 +102,10 @@ SENTRY_FRONT_END_DSN = os.environ.get("SENTRY_FRONT_END_DSN") or SENTRY_DSN
 
 # Email related settings
 NOT_SEND_EMAIL = "NOT_SEND_EMAIL" in os.environ
-EMAIL_DOMAIN = os.environ["EMAIL_DOMAIN"].lower()
+EMAIL_DOMAIN = os.environ.get("EMAIL_DOMAIN", "example.com").lower()
 SUPPORT_EMAIL = os.environ["SUPPORT_EMAIL"]
-SUPPORT_NAME = os.environ.get("SUPPORT_NAME", "Son from SimpleLogin")
+SUPPORT_NAME = os.environ.get("SUPPORT_NAME", "support@example.com")
+print(f"[INFO] SUPPORT_EMAIL set to: {SUPPORT_EMAIL}")
 ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL")
 # to receive monitoring daily report
 MONITORING_EMAIL = os.environ.get("MONITORING_EMAIL")
